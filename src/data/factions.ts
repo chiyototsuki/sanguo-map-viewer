@@ -1,0 +1,1006 @@
+import type { FactionDef } from '../types/sanguo';
+
+export const FACTIONS: FactionDef[] = [
+  // =========================================================================
+  // 帝国正统与三国鼎立（汉 · 魏 · 蜀 · 吴 · 晋）
+  // =========================================================================
+  {
+    id: 'han',
+    name: '东汉朝廷',
+    bannerChar: '汉',
+    color: '#a63429',
+    borderColor: '#6b1c14',
+    textColor: '#fff8eb',
+    category: 'imperial',
+    activeRange: [180, 220],
+    rulers: [
+      { from: 180, to: 188, ruler: '汉灵帝 刘宏', title: '皇帝' },
+      { from: 189, to: 189, ruler: '少帝 刘辩 / 汉献帝 刘协', title: '皇帝' },
+      { from: 190, to: 220, ruler: '汉献帝 刘协', title: '皇帝' },
+    ],
+    capitals: [
+      { from: 180, to: 190, locationId: 'luoyang' },
+      { from: 191, to: 195, locationId: 'changan' },
+      { from: 196, to: 220, locationId: 'xuchang' },
+    ],
+    coreFigures: ['刘宏', '刘协', '何进', '皇甫嵩', '朱儁', '卢植', '王允', '杨彪', '孔融', '荀彧'],
+    summary:
+      '光武帝刘秀中兴所建之大汉东朝，统摄司隶与十二州百余郡国。桓灵之际党锢祸起、外戚宦官交替专权，但四百年汉室正朔仍为天下人心所系。',
+    riseAndFall:
+      '公元180年东汉尚维持十三州大一统格局；184年黄巾起义与凉州叛乱动摇国本，188年“废史立牧”使地方州牧坐大。189年灵帝驾崩、董卓入京废立，朝纲崩解；196年曹操迎汉献帝都许昌，“奉天子以令不臣”，东汉名存实亡，终在220年延康元年禅让于曹丕。',
+  },
+  {
+    id: 'caocao',
+    name: '曹操',
+    bannerChar: '曹',
+    color: '#2b548f',
+    borderColor: '#173158',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [190, 219],
+    rulers: [
+      { from: 190, to: 195, ruler: '曹操', title: '奋武将军·兖州牧' },
+      { from: 196, to: 207, ruler: '曹操', title: '司空·车骑将军' },
+      { from: 208, to: 212, ruler: '曹操', title: '汉丞相' },
+      { from: 213, to: 215, ruler: '曹操', title: '魏公' },
+      { from: 216, to: 219, ruler: '曹操', title: '魏王' },
+    ],
+    capitals: [
+      { from: 190, to: 191, locationId: 'qiaoxian' },
+      { from: 192, to: 195, locationId: 'juancheng' },
+      { from: 196, to: 212, locationId: 'xuchang' },
+      { from: 213, to: 219, locationId: 'yecheng' },
+    ],
+    coreFigures: ['曹操', '荀彧', '荀攸', '郭嘉', '贾诩', '程昱', '夏侯惇', '夏侯渊', '张辽', '徐晃', '张郃', '于禁', '曹仁'],
+    summary:
+      '曹孟德起兵陈留谯县，收编三十万青州兵立足兖州，迎汉献帝都许昌，挟辅汉大义与屯田法度席卷中原与河北，奠定曹魏霸业。',
+    riseAndFall:
+      '190年散家财首倡义兵讨董；192年临危受命入主兖州；196年迎天子都许并推行民屯军屯；198年白门楼擒吕布，200年官渡奇袭乌巢以弱胜强破袁绍，207年远征白狼山平乌桓统一北方；208年赤壁受挫于孙刘联军，211年破马超韩遂定关陇，215年平张鲁取汉中，219年与刘备关羽激战汉中襄樊，220年初病逝洛阳。',
+  },
+  {
+    id: 'wei',
+    name: '曹魏',
+    bannerChar: '魏',
+    color: '#1f4788',
+    borderColor: '#102952',
+    textColor: '#fff8eb',
+    category: 'three_kingdoms',
+    activeRange: [220, 265],
+    rulers: [
+      { from: 220, to: 226, ruler: '魏文帝 曹丕', title: '皇帝' },
+      { from: 227, to: 239, ruler: '魏明帝 曹叡', title: '皇帝' },
+      { from: 240, to: 253, ruler: '齐王 曹芳', title: '皇帝' },
+      { from: 254, to: 259, ruler: '高贵乡公 曹髦', title: '皇帝' },
+      { from: 260, to: 265, ruler: '魏元帝 曹奂', title: '皇帝' },
+    ],
+    capitals: [{ from: 220, to: 265, locationId: 'luoyang' }],
+    coreFigures: ['曹丕', '曹叡', '司马懿', '司马师', '司马昭', '曹真', '曹休', '张郃', '满宠', '郭淮', '陈泰', '邓艾', '钟会'],
+    summary:
+      '三国之中疆域最广、人口最众、国力最盛之北方正朔帝国，据中原、河北、关陇、幽并及西域辽东，推行九品中正制与淮南关中屯田。',
+    riseAndFall:
+      '220年曹丕受禅代汉建都洛阳；曹叡朝西御诸葛亮五次北伐、东拒孙吴于合肥新城，238年司马懿百日平辽东公孙渊；249年高平陵政变后军政大权移于司马氏，先后平定淮南三叛，263年遣邓艾钟会灭蜀汉，265年十二月司马炎受魏禅建西晋。',
+  },
+  {
+    id: 'liubei',
+    name: '刘备',
+    bannerChar: '刘',
+    color: '#2d7d4c',
+    borderColor: '#194d2c',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [191, 220],
+    rulers: [
+      { from: 191, to: 193, ruler: '刘备', title: '平原相' },
+      { from: 194, to: 199, ruler: '刘备', title: '徐州牧·左将军' },
+      { from: 200, to: 208, ruler: '刘备', title: '左将军·豫州牧' },
+      { from: 209, to: 218, ruler: '刘备', title: '左将军·荆州牧' },
+      { from: 219, to: 220, ruler: '刘备', title: '汉中王' },
+    ],
+    capitals: [
+      { from: 191, to: 193, locationId: 'pingyuan' },
+      { from: 194, to: 195, locationId: 'xiapi' },
+      { from: 196, to: 199, locationId: 'xiaopei' },
+      { from: 200, to: 200, locationId: 'runan' },
+      { from: 201, to: 207, locationId: 'xinye' },
+      { from: 208, to: 208, locationId: 'xiakou' },
+      { from: 209, to: 210, locationId: 'gong_an' },
+      { from: 211, to: 213, locationId: 'jiangling' },
+      { from: 214, to: 220, locationId: 'chengdu' },
+    ],
+    coreFigures: ['刘备', '关羽', '张飞', '赵云', '诸葛亮', '庞统', '法正', '黄忠', '马超', '魏延', '糜竺', '孙乾'],
+    summary:
+      '汉景帝中山靖王刘胜之后刘玄德，携关张赵诸雄转战南北、百折不挠，三顾茅庐得隆中大计，跨有荆益成就三分根基。',
+    riseAndFall:
+      '自涿县起兵讨黄巾，历任平原相、徐州牧；201年依刘表屯新野，207年三顾茅庐请诸葛亮出山；208年联孙抗曹赢赤壁大捷，尽收荆南四郡并借南郡；211至214年入川平刘璋定益州，219年定军山斩夏侯渊自称汉中王，旋遭吕蒙袭荆州之挫。',
+  },
+  {
+    id: 'shu',
+    name: '蜀汉',
+    bannerChar: '蜀',
+    color: '#1e6b43',
+    borderColor: '#104227',
+    textColor: '#fff8eb',
+    category: 'three_kingdoms',
+    activeRange: [221, 263],
+    rulers: [
+      { from: 221, to: 223, ruler: '昭烈帝 刘备', title: '皇帝' },
+      { from: 223, to: 263, ruler: '汉怀帝 刘禅', title: '皇帝' },
+    ],
+    capitals: [{ from: 221, to: 263, locationId: 'chengdu' }],
+    coreFigures: ['刘备', '刘禅', '诸葛亮', '蒋琬', '费祎', '姜维', '赵云', '魏延', '王平', '马忠', '张嶷', '廖化', '罗宪'],
+    summary:
+      '以兴复汉室为旗帜的巴蜀政权，据益州天府与秦巴剑阁之险，外联东吴、内修法治与蜀锦盐铁，以一州之力屡出祁山北抗曹魏。',
+    riseAndFall:
+      '221年刘备于成都即皇帝位延续汉统；222年夷陵惨败元气大伤，223年白帝城托孤；诸葛亮秉政抚百姓、和东吴，225年南征平孟获，228至234年五出北伐鞠躬尽瘁；蒋琬费祎守成休养，姜维九伐中原苦撑危局，263年冬邓艾偷渡阴平逼成都，后主刘禅出降，享国四十三年。',
+  },
+  {
+    id: 'sun',
+    name: '孙氏江东',
+    bannerChar: '孙',
+    color: '#c0392b',
+    borderColor: '#781d14',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 228],
+    rulers: [
+      { from: 189, to: 191, ruler: '孙坚', title: '破虏将军·长沙太守' },
+      { from: 192, to: 200, ruler: '孙策', title: '讨逆将军·吴侯' },
+      { from: 200, to: 221, ruler: '孙权', title: '讨虏将军·吴侯' },
+      { from: 222, to: 228, ruler: '孙权', title: '吴王' },
+    ],
+    capitals: [
+      { from: 189, to: 191, locationId: 'changsha' },
+      { from: 192, to: 193, locationId: 'jingkou' },
+      { from: 194, to: 195, locationId: 'wancheng_lujiang' },
+      { from: 196, to: 199, locationId: 'jingkou' },
+      { from: 200, to: 210, locationId: 'wuxian' },
+      { from: 211, to: 220, locationId: 'jianye' },
+      { from: 221, to: 228, locationId: 'xiakou' },
+    ],
+    coreFigures: ['孙坚', '孙策', '孙权', '周瑜', '鲁肃', '吕蒙', '陆逊', '张昭', '程普', '黄盖', '韩当', '甘宁', '太史慈', '周泰'],
+    summary:
+      '武烈破虏孙坚创基、小霸王孙策席卷江东六郡、孙仲谋坐断东南，凭长江天堑与精锐水师雄踞扬、荆、交三州。',
+    riseAndFall:
+      '190年孙坚首破董卓入洛阳，191年战死襄阳；195年孙策自历阳渡江，四年间连破刘繇、严白虎、王朗、华歆据江东；200年孙权年少统事，208年周瑜鲁肃力主抗曹赢赤壁大捷；219年吕蒙白衣渡江夺全荆州，222年陆逊夷陵大败蜀军、孙权建元黄武称吴王，226年收交州全境。',
+  },
+  {
+    id: 'wu',
+    name: '东吴',
+    bannerChar: '吴',
+    color: '#b32821',
+    borderColor: '#6e1410',
+    textColor: '#fff8eb',
+    category: 'three_kingdoms',
+    activeRange: [229, 280],
+    rulers: [
+      { from: 229, to: 252, ruler: '吴大帝 孙权', title: '皇帝' },
+      { from: 252, to: 258, ruler: '会稽王 孙亮', title: '皇帝' },
+      { from: 258, to: 264, ruler: '吴景帝 孙休', title: '皇帝' },
+      { from: 264, to: 280, ruler: '乌程侯 孙皓', title: '皇帝' },
+    ],
+    capitals: [{ from: 229, to: 280, locationId: 'jianye' }],
+    coreFigures: ['孙权', '陆逊', '诸葛瑾', '步骘', '朱然', '全琮', '诸葛恪', '丁奉', '朱桓', '陆抗', '陶璜', '吾彦'],
+    summary:
+      '三国之中立国最久之江南海陆帝国，北扼濡须合肥、西控三峡荆襄、南辟岭南交趾并遣船队远航夷洲与南海，大力开发江南经济。',
+    riseAndFall:
+      '229年孙权正式称帝迁都建业，与蜀汉重修盟好共抗曹魏；晚年二宫之争损耗朝堂元气，252年丁奉雪中奋短兵获东兴大捷；后期名将陆抗镇西陵力抗羊祜，陶璜浴血收复交趾；孙皓暴虐失政，280年西晋王濬水师直捣建业，孙皓面缚出降，三国终归于一统。',
+  },
+  {
+    id: 'jin',
+    name: '西晋',
+    bannerChar: '晋',
+    color: '#0e6b7c',
+    borderColor: '#07404b',
+    textColor: '#fff8eb',
+    category: 'imperial',
+    activeRange: [265, 280],
+    rulers: [{ from: 265, to: 280, ruler: '晋武帝 司马炎', title: '皇帝' }],
+    capitals: [{ from: 265, to: 280, locationId: 'luoyang' }],
+    coreFigures: ['司马炎', '羊祜', '杜预', '王濬', '贾充', '卫瓘', '马隆', '王浑', '胡奋', '周旨'],
+    summary:
+      '河内温县司马氏三代经营曹魏大权所建之大一统王朝，承魏灭蜀之势整顿军备、于益州大造楼船，终结汉末百年分裂乱世。',
+    riseAndFall:
+      '265年十二月司马炎受魏元帝禅让建国号晋，定都洛阳；羊祜镇襄阳怀柔吴人、王濬于蜀中造连舫大楼船，279年马隆平定河西秃发树机能之乱解除后顾之忧；同年冬发兵二十余万分六路伐吴，280年三月克建业，开创“太康之治”短暂大一统。',
+  },
+
+  // =========================================================================
+  // 汉末霸主与割据诸侯
+  // =========================================================================
+  {
+    id: 'huangjin',
+    name: '黄巾军',
+    bannerChar: '黄',
+    color: '#d4a017',
+    borderColor: '#856207',
+    textColor: '#fff8eb',
+    category: 'rebel',
+    activeRange: [184, 192],
+    rulers: [
+      { from: 184, to: 184, ruler: '张角', title: '天公将军' },
+      { from: 185, to: 192, ruler: '张饶 / 管亥 / 刘辟', title: '青徐汝南渠帅' },
+    ],
+    capitals: [
+      { from: 184, to: 184, locationId: 'julu' },
+      { from: 185, to: 192, locationId: 'donglai' },
+    ],
+    coreFigures: ['张角', '张宝', '张梁', '波才', '张曼成', '赵弘', '马元义', '管亥', '刘辟', '龚都'],
+    summary:
+      '巨鹿张角创太平道，以“苍天已死，黄天当立，岁在甲子，天下大吉”号召三十六方数十万贫苦流民同时起义，彻底敲响东汉丧钟。',
+    riseAndFall:
+      '184年二月七州二十八郡同时举事，焚官府、劫豪强，震动京师；同年冬张角病逝、张梁张宝先后败亡于皇甫嵩手下，主力虽被镇压，但青徐黄巾百万众于188年后复炽，直至192年曹操于济北受降整编为“青州兵”。',
+  },
+  {
+    id: 'dongzhuo',
+    name: '董卓',
+    bannerChar: '董',
+    color: '#4a2f4d',
+    borderColor: '#29172b',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 192],
+    rulers: [{ from: 189, to: 192, ruler: '董卓', title: '相国·太师' }],
+    capitals: [
+      { from: 189, to: 190, locationId: 'luoyang' },
+      { from: 191, to: 192, locationId: 'changan' },
+    ],
+    coreFigures: ['董卓', '吕布', '李儒', '华雄', '徐荣', '牛辅', '李傕', '郭汜', '张济', '樊稠'],
+    summary:
+      '陇西临洮豪帅董仲颖，统凉州铁骑与并州劲卒趁何进诛宦官之乱入据洛阳，废少帝立献帝，倒行逆施引发天下诸侯并起。',
+    riseAndFall:
+      '189年率西凉兵控制京师洛阳，吞并何进、丁原部曲；190年关东十八路诸侯讨董，徐荣虽败曹操鲍信于汴水，董卓仍惧孙坚兵锋而焚毁洛阳宫室、裹挟百万民众西迁长安；192年四月司徒王允联吕布诛杀董卓于北掖门外。',
+  },
+  {
+    id: 'lijue',
+    name: '李傕郭汜',
+    bannerChar: '李',
+    color: '#5e3d5c',
+    borderColor: '#382136',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [192, 198],
+    rulers: [{ from: 192, to: 198, ruler: '李傕 / 郭汜', title: '车骑将军 / 后将军' }],
+    capitals: [{ from: 192, to: 198, locationId: 'changan' }],
+    coreFigures: ['李傕', '郭汜', '樊稠', '张济', '贾诩'],
+    summary:
+      '董卓旧部西凉四大将，采纳贾诩毒计反攻长安杀王允、逐吕布，把持关中朝政数年，后内讧火并令三辅千里萧条。',
+    riseAndFall:
+      '192年六月攻破长安挟持汉献帝；195年李傕郭汜猜忌相攻，分别劫持天子与公卿，汉献帝乘乱东逃河东洛阳；196年曹操迎走天子后，李傕郭汜困守残破关中，197至198年先后被段煨、裴茂等讨灭。',
+  },
+  {
+    id: 'yuanshao',
+    name: '袁绍',
+    bannerChar: '袁',
+    color: '#c9982b',
+    borderColor: '#7d5c12',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 202],
+    rulers: [{ from: 189, to: 202, ruler: '袁绍', title: '大将军·冀州牧' }],
+    capitals: [
+      { from: 189, to: 190, locationId: 'nanpi' },
+      { from: 191, to: 202, locationId: 'yecheng' },
+    ],
+    coreFigures: ['袁绍', '沮授', '田丰', '审配', '逢纪', '许攸', '郭图', '颜良', '文丑', '张郃', '高览', '麴义'],
+    summary:
+      '汝南汝阳“四世三公”门阀领袖袁本初，盟领关东诸侯讨董，巧夺冀州并削平公孙瓒，横跨冀青幽并四州，为官渡战前天下最强诸侯。',
+    riseAndFall:
+      '189年出奔勃海起兵，190年被推为讨董盟主；191年智取韩馥冀州，界桥大破公孙瓒白马义从；199年攻陷易京灭公孙瓒，雄据黄河以北数十郡；200年官渡之战刚愎自用失乌巢粮仓而惨败于曹操，202年忧愤咯血病逝于邺城。',
+  },
+  {
+    id: 'yuanshu',
+    name: '袁术',
+    bannerChar: '仲',
+    color: '#d4742c',
+    borderColor: '#874412',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 199],
+    rulers: [
+      { from: 189, to: 196, ruler: '袁术', title: '后将军·扬州牧' },
+      { from: 197, to: 199, ruler: '袁术', title: '仲氏皇帝' },
+    ],
+    capitals: [
+      { from: 189, to: 191, locationId: 'wancheng' },
+      { from: 192, to: 199, locationId: 'shouchun' },
+    ],
+    coreFigures: ['袁术', '纪灵', '阎象', '杨弘', '张勋', '桥蕤', '雷薄', '陈兰'],
+    summary:
+      '袁绍异母弟袁公路，早年据富庶之南阳，后败退淮南寿春，挟传国玉玺妄建“仲氏”帝号，成为众叛亲离的群雄公敌。',
+    riseAndFall:
+      '189年出奔南阳鲁阳，表孙坚破董卓；192至193年受刘表曹操夹击退往九江寿春，凭江淮富饶渐复强盛；197年不听阎象劝阻公然称帝，孙策遂与之决裂，吕布、曹操、刘备连番痛击之，199年北投袁绍途中困顿呕血死于寿春江亭。',
+  },
+  {
+    id: 'lvbu',
+    name: '吕布',
+    bannerChar: '吕',
+    color: '#7d2638',
+    borderColor: '#4a111d',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [194, 198],
+    rulers: [{ from: 194, to: 198, ruler: '吕布', title: '温侯·奋威将军·徐州牧' }],
+    capitals: [
+      { from: 194, to: 195, locationId: 'puyang' },
+      { from: 196, to: 198, locationId: 'xiapi' },
+    ],
+    coreFigures: ['吕布', '陈宫', '高顺', '张辽', '臧霸', '曹性', '郝萌', '成廉'],
+    summary:
+      '五原九原飞将吕奉先，“人中吕布，马中赤兔”，骁勇冠绝当世，麾下高顺陷阵营与并州铁骑锐不可当，惜反复无常而乏远略。',
+    riseAndFall:
+      '先后杀丁原、诛董卓，194年趁曹操征徐州之机联陈宫张邈袭占兖州大部；195年败于曹操后东投刘备，196年乘虚袭取下邳夺刘备徐州并辕门射戟；198年冬曹操决泗沂之水淹下邳，部将侯成宋宪叛降，吕布与陈宫高顺同殒于白门楼。',
+  },
+  {
+    id: 'liubiao',
+    name: '刘表',
+    bannerChar: '表',
+    color: '#3b7a8c',
+    borderColor: '#204954',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [190, 208],
+    rulers: [{ from: 190, to: 208, ruler: '刘表', title: '镇南将军·荆州牧' }],
+    capitals: [{ from: 190, to: 208, locationId: 'xiangyang' }],
+    coreFigures: ['刘表', '蒯良', '蒯越', '蔡瑁', '黄祖', '文聘', '韩嵩', '伊籍', '刘琦', '刘琮'],
+    summary:
+      '汉室宗亲、“八俊”之一刘景升，单骑入宜城联结荆襄大族蒯氏蔡氏，抚有荆州八郡，兴学开经使荆楚成为汉末士人避乱乐土。',
+    riseAndFall:
+      '190年代王叡为荆州牧，借蒯越蔡瑁之力平定宗贼，191年射杀孙坚，192年逼走袁术尽收南阳，带甲十余万、地方数千里；然外宽内忌、坐观成败，晚年废长立幼，208年八月病逝后次子刘琮在蔡瑁蒯越裹挟下举荆州降曹。',
+  },
+  {
+    id: 'liuzhang',
+    name: '刘焉 / 刘璋',
+    bannerChar: '璋',
+    color: '#567d46',
+    borderColor: '#324d27',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [188, 214],
+    rulers: [
+      { from: 188, to: 193, ruler: '刘焉', title: '益州牧' },
+      { from: 194, to: 214, ruler: '刘璋', title: '振威将军·益州牧' },
+    ],
+    capitals: [
+      { from: 188, to: 193, locationId: 'mianzhu' },
+      { from: 194, to: 214, locationId: 'chengdu' },
+    ],
+    coreFigures: ['刘焉', '刘璋', '黄权', '王累', '严颜', '张任', '李严', '吴懿', '法正', '张松'],
+    summary:
+      '汉鲁恭王之后刘君郎建言“废史立牧”自领益州，收编南阳三辅流民为“东州兵”割据巴蜀；子刘季玉继位后仁弱暗懦，内耗失人心。',
+    riseAndFall:
+      '188年刘焉入蜀治绵竹，命张鲁断斜谷阁道独立于朝廷；194年刘焉病卒，刘璋嗣位迁治成都，平赵韪之乱却与汉中张鲁结怨成仇；211年张松法正献策迎刘备入川讨张鲁，212年双方决裂，张任死战雒城，214年刘璋开成都城门降刘备。',
+  },
+  {
+    id: 'mateng',
+    name: '马腾 / 马超',
+    bannerChar: '马',
+    color: '#9c6234',
+    borderColor: '#5e3819',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 213],
+    rulers: [
+      { from: 189, to: 210, ruler: '马腾', title: '征西将军' },
+      { from: 211, to: 213, ruler: '马超', title: '偏将军·并州牧' },
+    ],
+    capitals: [
+      { from: 189, to: 210, locationId: 'guzang' },
+      { from: 211, to: 213, locationId: 'jixian' },
+    ],
+    coreFigures: ['马腾', '马超', '马岱', '庞德', '马休', '马铁'],
+    summary:
+      '伏波将军马援后裔，兼具汉羌血统，威服陇右与河西诸羌胡，西凉铁骑长标劲弓纵横关陇，令曹军亦有“马儿不死，吾无葬地”之叹。',
+    riseAndFall:
+      '马腾初与韩遂结为异姓兄弟割据凉州，后受钟繇招抚入邺为卫尉；211年曹操假道伐汉中激起关西十部诸侯联兵，马超统联军鏖战潼关渭南败于曹操离间计；212至213年马超再起陇上陷冀县，旋遭杨阜姜叙义兵与夏侯渊内外夹击而南奔汉中、蜀汉。',
+  },
+  {
+    id: 'hansui',
+    name: '韩遂',
+    bannerChar: '遂',
+    color: '#875838',
+    borderColor: '#52321c',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [185, 214],
+    rulers: [{ from: 185, to: 214, ruler: '韩遂', title: '镇西将军' }],
+    capitals: [{ from: 185, to: 214, locationId: 'jincheng' }],
+    coreFigures: ['韩遂', '阎行', '成公英', '边章', '梁兴'],
+    summary:
+      '金城名士韩文约，自北宫伯玉凉州之乱起执掌湟中与金城兵权三十载，周旋于汉廷、羌胡与马氏之间，号为关西宿将。',
+    riseAndFall:
+      '185年与边章统十万众进逼三辅，后盘踞金城西平；211年与马超合兵十万抗曹操于潼关，中曹操抹书离间之计大败退回湟中；214年夏侯渊长驱显亲、略阳大破羌军，次年韩遂病死（一说为部曲所杀），凉州平定。',
+  },
+  {
+    id: 'gongsunzan',
+    name: '公孙瓒',
+    bannerChar: '瓒',
+    color: '#8a9ba8',
+    borderColor: '#505f6b',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [188, 199],
+    rulers: [{ from: 188, to: 199, ruler: '公孙瓒', title: '前将军·易侯' }],
+    capitals: [
+      { from: 188, to: 192, locationId: 'youbeiping' },
+      { from: 193, to: 199, locationId: 'yijing' },
+    ],
+    coreFigures: ['公孙瓒', '严纲', '田楷', '单经', '关靖', '公孙越', '公孙续'],
+    summary:
+      '辽西令支豪杰公孙伯珪，选白马骁骑号“白马义从”威震塞北乌桓，与袁绍争锋河北，曾提携刘备与赵云。',
+    riseAndFall:
+      '早年镇右北平屡破乌桓鲜卑，191年南下与袁绍激战界桥失利；193年攻杀主和派幽州牧刘虞尽据幽州，却因此尽失士民与乌桓之心；晚年筑十重高楼固守易京，199年袁绍掘地道焚楼破城，公孙瓒引火自焚而亡。',
+  },
+  {
+    id: 'gongsundu',
+    name: '公孙氏辽东',
+    bannerChar: '公',
+    color: '#5c6f84',
+    borderColor: '#354352',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 238],
+    rulers: [
+      { from: 189, to: 204, ruler: '公孙度', title: '辽东太守·辽东侯' },
+      { from: 204, to: 220, ruler: '公孙康', title: '左将军·襄平侯' },
+      { from: 220, to: 227, ruler: '公孙恭', title: '车骑将军' },
+      { from: 228, to: 236, ruler: '公孙渊', title: '大司马·乐浪公' },
+      { from: 237, to: 238, ruler: '公孙渊', title: '燕王（绍汉）' },
+    ],
+    capitals: [{ from: 189, to: 238, locationId: 'xiangping' }],
+    coreFigures: ['公孙度', '公孙康', '公孙恭', '公孙渊', '卑衍', '杨祚', '伦直', '贾范'],
+    summary:
+      '辽东公孙氏三代四主割据襄平半世纪，东伐高句丽、西击乌桓、南置带方郡，越渤海通好东吴，俨然东北独立王国。',
+    riseAndFall:
+      '189年公孙度由董卓中郎将徐荣荐任辽东太守，自立平州牧；207年公孙康斩袁尚袁熙首级献曹操以保自立；228年公孙渊夺叔父公孙恭位，首鼠于魏吴之间并斩吴使张弥，237年自立燕王改元绍汉，238年司马懿统四万魏军冒雨急袭襄平，公孙氏覆灭。',
+  },
+  {
+    id: 'zhanglu',
+    name: '张鲁',
+    bannerChar: '张',
+    color: '#6e8b74',
+    borderColor: '#405444',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [191, 215],
+    rulers: [{ from: 191, to: 215, ruler: '张鲁', title: '师君·镇民中郎将·汉宁太守' }],
+    capitals: [{ from: 191, to: 215, locationId: 'hanzhong' }],
+    coreFigures: ['张鲁', '张卫', '阎圃', '杨昂', '杨任', '杨松'],
+    summary:
+      '五斗米道天师张道陵之孙张公祺，据秦巴咽喉汉中近二十五年，置义舍义米、不置长吏而以祭酒治民，关陇流民归者数万家。',
+    riseAndFall:
+      '191年奉刘焉命与张修取汉中，旋并张修部众；194年与刘璋结怨断绝巴蜀通道；215年曹操亲征阳平关破张卫，张鲁本欲焚仓，感念国家府库而封藏宝货奔巴中，旋率阖族降曹，封阆中侯善终。',
+  },
+  {
+    id: 'taoqian',
+    name: '陶谦',
+    bannerChar: '陶',
+    color: '#6b8e6b',
+    borderColor: '#3f573f',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 194],
+    rulers: [{ from: 189, to: 194, ruler: '陶谦', title: '安东将军·徐州牧' }],
+    capitals: [{ from: 189, to: 194, locationId: 'tanxian' }],
+    coreFigures: ['陶谦', '曹豹', '糜竺', '陈登', '陈珪', '臧霸', '笮融'],
+    summary:
+      '丹阳名将陶恭祖，讨平徐州黄巾后镇抚东海郯县，坐拥江淮精锐丹阳兵，晚年三让徐州予刘备成为千古佳话。',
+    riseAndFall:
+      '早年征西羌、平徐州黄巾有功；193年因部将张闿杀曹操父曹嵩，招致曹操两度大举屠掠徐州，赖刘备、孔融、田楷驰援及吕布袭兖州方解郯城之危；194年忧病交加卒于郯县，遗命糜竺陈登迎刘备领徐州。',
+  },
+  {
+    id: 'kongrong',
+    name: '孔融',
+    bannerChar: '孔',
+    color: '#5b8491',
+    borderColor: '#344f59',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 196],
+    rulers: [{ from: 189, to: 196, ruler: '孔融', title: '北海相' }],
+    capitals: [{ from: 189, to: 196, locationId: 'beihai' }],
+    coreFigures: ['孔融', '武安国', '宗宝', '郑益恩', '左承祖'],
+    summary:
+      '孔子二十世孙、“建安七子”之首孔文举，出任青州北海相，修城邑、立学校、礼贤儒，座上客常满，然疏于军事韬略。',
+    riseAndFall:
+      '190年起受北海相任，屡遭管亥等青州黄巾围困，赖太史慈突围向平原刘备求援获救；196年袁绍长子袁谭攻陷北海剧县，孔融只身奔许昌任少府、太中大夫，后因忠汉直言屡忤曹操于208年遇害。',
+  },
+  {
+    id: 'hanfu',
+    name: '韩馥',
+    bannerChar: '韩',
+    color: '#9e8b6b',
+    borderColor: '#61533d',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 191],
+    rulers: [{ from: 189, to: 191, ruler: '韩馥', title: '冀州牧' }],
+    capitals: [{ from: 189, to: 191, locationId: 'yecheng' }],
+    coreFigures: ['韩馥', '沮授', '田丰', '审配', '潘凤', '耿武', '闵纯'],
+    summary:
+      '颍川名士韩文节，原为御史中丞，董卓秉政时出任天下最富庶之冀州牧，坐拥百万带甲与邺城巨积却胆怯多疑。',
+    riseAndFall:
+      '190年参盟讨董并供给诸侯军粮；191年公孙瓒南击冀州，韩馥听信袁绍谋士荀谌、郭图恐吓，不顾耿武闵纯死谏，拱手将冀州让予袁绍，后逃投张邈并于厕中自尽。',
+  },
+  {
+    id: 'zhangyang',
+    name: '张杨',
+    bannerChar: '杨',
+    color: '#8c6d53',
+    borderColor: '#543f2e',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 199],
+    rulers: [{ from: 189, to: 199, ruler: '张杨', title: '大司马·河内太守' }],
+    capitals: [
+      { from: 189, to: 190, locationId: 'jinyang' },
+      { from: 191, to: 199, locationId: 'henei' },
+    ],
+    coreFigures: ['张杨', '穆顺', '眭固', '杨丑'],
+    summary:
+      '云中武士张稚叔，丁原并州旧部，屯驻黄河北岸咽喉河内野王，性仁厚仗义，献帝东归洛阳时曾千里送粮护驾。',
+    riseAndFall:
+      '189年后转战上党、河内，195年汉献帝自长安艰险东归，张杨率众迎驾于河东安邑、修复洛阳宫室，获拜大司马；与同乡吕布交厚，198年欲发兵救下邳吕布时被部将杨丑刺杀，余部眭固旋为曹操所灭。',
+  },
+  {
+    id: 'zhangmiao',
+    name: '张邈',
+    bannerChar: '邈',
+    color: '#7a6855',
+    borderColor: '#473c30',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 195],
+    rulers: [{ from: 189, to: 195, ruler: '张邈', title: '陈留太守' }],
+    capitals: [{ from: 189, to: 195, locationId: 'chenliu' }],
+    coreFigures: ['张邈', '张超', '卫兹', '陈宫'],
+    summary:
+      '东平寿张豪侠张孟卓，“八厨”之一，仗义疏财，早年与曹操、袁绍为生死挚友，首倡襄邑起兵讨董。',
+    riseAndFall:
+      '189至193年镇守陈留，倾力资助曹操起兵；后因收留袁绍所忌之吕布并畏惧曹操猜忌，于194年听从陈宫之谋迎吕布反曹；195年雍丘城破，张邈赴淮南向袁术求救途中为部下所杀，弟张超自刎。',
+  },
+  {
+    id: 'zhangxiu',
+    name: '张绣',
+    bannerChar: '绣',
+    color: '#8f574b',
+    borderColor: '#573129',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [196, 199],
+    rulers: [{ from: 196, to: 199, ruler: '张绣', title: '建忠将军·宣威侯' }],
+    capitals: [{ from: 196, to: 199, locationId: 'wancheng' }],
+    coreFigures: ['张绣', '贾诩', '胡车儿', '雷叙', '张先'],
+    summary:
+      '武威祖厉健将，承叔父张济西凉精锐屯驻南阳宛城，得谋主贾诩运筹帷幄，与荆州刘表成掎角之势。',
+    riseAndFall:
+      '196年接掌张济旧部驻宛城；197年正月降而复反，夜袭曹营杀典韦、曹昂、曹安民；198年再度联刘表击败追击曹军；199年冬官渡大战前夕，纳贾诩奇谋弃袁绍而归降曹操，备受礼遇并立功河北。',
+  },
+  {
+    id: 'liuyu',
+    name: '刘虞',
+    bannerChar: '虞',
+    color: '#68829e',
+    borderColor: '#3b4d61',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [188, 193],
+    rulers: [{ from: 188, to: 193, ruler: '刘虞', title: '太傅·幽州牧' }],
+    capitals: [{ from: 188, to: 193, locationId: 'jixian_you' }],
+    coreFigures: ['刘虞', '鲜于辅', '齐周', '阎柔', '魏攸', '尾敦'],
+    summary:
+      '东海恭王之后刘伯安，宽仁清廉，牧守幽州期间劝课农桑、开上谷胡市怀柔乌桓鲜卑，深得北疆汉胡百姓爱戴。',
+    riseAndFall:
+      '188年临危赴蓟县平息张纯乌桓叛乱，袁绍韩馥曾欲奉其为帝而遭严辞拒绝；因坚持怀柔边塞而与崇尚武力劫掠之公孙瓒尖锐对立，193年讨公孙瓒兵败居庸被俘遇害，旧部鲜于辅阎柔联合乌桓为之复仇数年。',
+  },
+  {
+    id: 'liuyao',
+    name: '刘繇',
+    bannerChar: '繇',
+    color: '#4d7c73',
+    borderColor: '#2b4a44',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [192, 195],
+    rulers: [{ from: 192, to: 195, ruler: '刘繇', title: '振武将军·扬州刺史' }],
+    capitals: [{ from: 192, to: 195, locationId: 'jingkou' }],
+    coreFigures: ['刘繇', '太史慈', '笮融', '樊能', '张英', '于糜'],
+    summary:
+      '东莱牟平汉室宗亲刘正礼，受汉廷命为扬州刺史，因寿春为袁术所据而渡江治丹阳曲阿，抗拒袁术与孙策南进。',
+    riseAndFall:
+      '194年逐走丹阳太守吴景、屯兵牛渚横江津；惜不能重用猛将太史慈（仅令侦察而演神亭岭酣战孙策之传奇），195年被孙策渡江连破诸营，刘繇退走豫章讨平笮融后病逝。',
+  },
+  {
+    id: 'wanglang',
+    name: '王朗',
+    bannerChar: '王',
+    color: '#6a7b8c',
+    borderColor: '#3d4854',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [192, 196],
+    rulers: [{ from: 192, to: 196, ruler: '王朗', title: '会稽太守' }],
+    capitals: [{ from: 192, to: 196, locationId: 'kuaiji' }],
+    coreFigures: ['王朗', '虞翻', '周昕', '周昂'],
+    summary:
+      '东海郯县经学名儒王景兴，任会稽太守保境安民，礼遇江东士人，据浙东山阴、临海、建安之地。',
+    riseAndFall:
+      '196年孙策平定吴郡后挥师东渡钱塘江，功曹虞翻劝王朗避孙策锋芒未果，王朗于固陵战败浮海奔东冶，终在虞翻护卫下投降孙策，后北入许都官至曹魏司徒。',
+  },
+  {
+    id: 'yanbaihu',
+    name: '严白虎',
+    bannerChar: '严',
+    color: '#7a6f5d',
+    borderColor: '#474034',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [192, 196],
+    rulers: [{ from: 192, to: 196, ruler: '严白虎 / 许贡', title: '吴郡豪帅 / 吴郡太守' }],
+    capitals: [{ from: 192, to: 196, locationId: 'wuxian' }],
+    coreFigures: ['严白虎', '严舆', '许贡', '邹他', '钱铜'],
+    summary:
+      '吴郡乌程山越豪强“东吴德王”严白虎与吴郡太守许贡等地方宗帅势力，拥众万余盘踞太湖与吴县一带。',
+    riseAndFall:
+      '195至196年孙策席卷吴郡，先破许贡，再斩求和之严舆，攻拔严白虎乌程、嘉兴诸栅；严白虎败逃余杭投许昭，许贡门客后于200年伏击刺伤孙策。',
+  },
+  {
+    id: 'huaxin',
+    name: '华歆',
+    bannerChar: '华',
+    color: '#5d7d8a',
+    borderColor: '#354952',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [192, 199],
+    rulers: [{ from: 192, to: 199, ruler: '华歆', title: '豫章太守' }],
+    capitals: [{ from: 192, to: 199, locationId: 'nanchang' }],
+    coreFigures: ['华歆', '桓阶', '孙辅'],
+    summary:
+      '平原高唐名士华子鱼，汉末“龙头”高士，出守扬州西部重郡豫章（南昌、柴桑），为政清静不烦，深得士民敬服。',
+    riseAndFall:
+      '刘繇病逝后豫章吏民欲奉华歆为主，华歆固守臣节不擅越界；199年孙策破庐江后遣虞翻往说豫章，华歆幅巾奉迎举郡归孙氏，后奉诏入许都官至曹魏太尉。',
+  },
+  {
+    id: 'shixie',
+    name: '士燮',
+    bannerChar: '士',
+    color: '#8b6f3d',
+    borderColor: '#544120',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [187, 226],
+    rulers: [{ from: 187, to: 226, ruler: '士燮', title: '绥南中郎将·龙度亭侯·交趾太守' }],
+    capitals: [{ from: 187, to: 226, locationId: 'longbian' }],
+    coreFigures: ['士燮', '士壹', '士䵋', '士武', '士徽', '桓邻'],
+    summary:
+      '苍梧广信大族士威彦，兄弟四人分领交趾、合浦、九真、南海四郡，保境四十载不罹兵革，播扬儒学，被岭南交趾尊为“士王”。',
+    riseAndFall:
+      '187年起镇龙编，中原名士袁徽、许靖等数以百计南下避乱依附；210年孙权遣步骘为交州刺史进驻番禺，士燮率兄弟奉节度入贡东吴；226年九十高龄病逝后，子士徽抗命被吴将吕岱讨平，交州全境直辖于孙吴。',
+  },
+  {
+    id: 'heishan',
+    name: '黑山军·张燕',
+    bannerChar: '黑',
+    color: '#3d3d3d',
+    borderColor: '#1c1c1c',
+    textColor: '#fff8eb',
+    category: 'rebel',
+    activeRange: [185, 205],
+    rulers: [{ from: 185, to: 205, ruler: '张燕（褚飞燕）', title: '平难中郎将·黑山帅' }],
+    capitals: [{ from: 185, to: 205, locationId: 'shangdang' }],
+    coreFigures: ['张燕', '张牛角', '于毒', '白绕', '眭固', '张白骑'],
+    summary:
+      '太行山脉常山、赵郡、中山、上党、河内诸山谷百万流民武装结盟，推矫捷善战之张燕为帅，扼守太行八陉二十年。',
+    riseAndFall:
+      '185年承黄巾余波聚众上党壶关与太行诸陉，汉廷无力征剿遂拜张燕平难中郎将；193年与袁绍联合吕布在常山激战十余日，199年助公孙瓒攻袁绍后路；205年曹操平冀州，张燕率十万众归降封平北将军、安国亭侯。',
+  },
+  {
+    id: 'yuantan',
+    name: '袁谭',
+    bannerChar: '谭',
+    color: '#bfa048',
+    borderColor: '#756024',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [202, 205],
+    rulers: [{ from: 202, to: 205, ruler: '袁谭', title: '车骑将军·青州刺史' }],
+    capitals: [{ from: 202, to: 205, locationId: 'nanpi' }],
+    coreFigures: ['袁谭', '郭图', '辛评', '辛毗', '王修'],
+    summary:
+      '袁绍长子袁显思，早年出刺青州拓土千里，袁绍死后因逢纪审配矫立少子袁尚而愤起争位，兄弟自相残杀葬送河北基业。',
+    riseAndFall:
+      '202年屯黎阳抗曹，旋因夺位攻邺城败退南皮；203年用辛毗计引曹操攻袁尚，曹操破邺后袁谭复叛略取甘陵安平；205年正月曹军猛攻勃海南皮，袁谭坠马被曹纯虎豹骑斩杀，唯别驾王修冒死哭尸。',
+  },
+  {
+    id: 'yuanshang',
+    name: '袁尚',
+    bannerChar: '尚',
+    color: '#a88932',
+    borderColor: '#695319',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [202, 207],
+    rulers: [{ from: 202, to: 207, ruler: '袁尚', title: '大司马·冀州牧' }],
+    capitals: [
+      { from: 202, to: 204, locationId: 'yecheng' },
+      { from: 205, to: 207, locationId: 'liucheng' },
+    ],
+    coreFigures: ['袁尚', '袁熙', '审配', '逢纪', '苏由', '牵招'],
+    summary:
+      '袁绍少子袁显甫，容貌俊伟深得袁绍宠爱，嗣位据邺城与幽冀，与长兄袁谭连年混战，终携兄袁熙败亡塞北。',
+    riseAndFall:
+      '202年继领冀州牧，与袁谭火并；204年回救邺城惨败于曹操，审配死节而邺城陷落；袁尚与幽州刺史袁熙奔辽西柳城依附乌桓单于蹋顿，207年白狼山败后东投辽东，被公孙康伏兵斩首献曹。',
+  },
+  {
+    id: 'jingnan',
+    name: '荆南四郡',
+    bannerChar: '荆',
+    color: '#5c8578',
+    borderColor: '#355047',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [208, 209],
+    rulers: [{ from: 208, to: 209, ruler: '韩玄 / 金旋 / 赵范 / 刘度', title: '长沙·武陵·桂阳·零陵四太守' }],
+    capitals: [{ from: 208, to: 209, locationId: 'changsha' }],
+    coreFigures: ['韩玄', '金旋', '赵范', '刘度', '黄忠', '魏延', '巩志'],
+    summary:
+      '赤壁大战之际湘资沅澧流域之长沙、零陵、桂阳、武陵四郡地方太守集团，刘琮降曹后一度各自观望自保。',
+    riseAndFall:
+      '208年冬赤壁战后，刘备表刘琦为荆州刺史，率军南征四郡，武陵太守金旋战败身死，长沙韩玄、桂阳赵范、零陵刘度相继望风归降，老将黄忠、猛将魏延由此归入刘备麾下。',
+  },
+  {
+    id: 'menghuo',
+    name: '南中雍闿·孟获',
+    bannerChar: '蛮',
+    color: '#94572b',
+    borderColor: '#593114',
+    textColor: '#fff8eb',
+    category: 'rebel',
+    activeRange: [223, 225],
+    rulers: [{ from: 223, to: 225, ruler: '雍闿 / 孟获 / 高定', title: '南中豪帅·夷王' }],
+    capitals: [{ from: 223, to: 225, locationId: 'jianning' }],
+    coreFigures: ['孟获', '雍闿', '高定', '朱褒', '鄂焕'],
+    summary:
+      '刘备病逝白帝城后，益州南部建宁大姓雍闿、越嶲夷王高定、牂牁太守朱褒联结南中夷汉豪帅孟获举兵反蜀。',
+    riseAndFall:
+      '223年趁蜀汉国丧席卷南中三郡（唯永昌吕凯王伉闭境坚守）；225年春诸葛亮亲率大军分三路南征，五月渡泸，高定部曲杀雍闿，诸葛亮采马谡“攻心为上”方略七擒七纵孟获，南中遂定，劲卒金银丹漆皆充北伐军资。',
+  },
+  {
+    id: 'mengda',
+    name: '孟达',
+    bannerChar: '达',
+    color: '#6d597a',
+    borderColor: '#40324a',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [227, 228],
+    rulers: [{ from: 227, to: 228, ruler: '孟达', title: '建武将军·新城太守' }],
+    capitals: [{ from: 227, to: 228, locationId: 'shangyong' }],
+    coreFigures: ['孟达', '申仪', '申耽', '邓贤', '李辅'],
+    summary:
+      '扶风才将孟子度，镇守秦巴汉水咽喉上庸（新城郡），曹丕死后心怀不安，受诸葛亮与李严书信策动复叛曹魏。',
+    riseAndFall:
+      '220年曾背刘备降魏获曹丕厚待合房陵、上庸、西城为新城郡；227年底起事应蜀，自恃宛洛路远须一月方至，不料司马懿驻宛城先写信稳住孟达，同时昼夜倍道兼行八日直抵上庸城下，十六日破城斩孟达。',
+  },
+  {
+    id: 'huainan_rebel',
+    name: '淮南讨司马义军',
+    bannerChar: '叛',
+    color: '#994d4d',
+    borderColor: '#5c2a2a',
+    textColor: '#fff8eb',
+    category: 'rebel',
+    activeRange: [251, 258],
+    rulers: [
+      { from: 251, to: 251, ruler: '王凌', title: '太尉' },
+      { from: 255, to: 255, ruler: '毌丘俭 / 文钦', title: '镇东将军 / 扬州刺史' },
+      { from: 257, to: 258, ruler: '诸葛诞', title: '征东大将军' },
+    ],
+    capitals: [{ from: 251, to: 258, locationId: 'shouchun' }],
+    coreFigures: ['王凌', '毌丘俭', '文钦', '文鸯', '诸葛诞', '唐咨', '全怿'],
+    summary:
+      '高平陵之变后，曹魏重镇淮南寿春先后三次爆发忠魏将帅联合东吴反抗司马氏专权的大规模兵变，史称“淮南三叛”。',
+    riseAndFall:
+      '251年王凌谋立楚王曹彪被司马懿轻舟突袭逼降自尽；255年毌丘俭文钦讨司马师，文鸯单骑惊退师营仍败亡；257年诸葛诞聚十几万众联吴将文钦全怿死守寿春近一年，258年城破力战殉节，麾下数百人宁死不降，此后魏室再无抗衡司马氏之藩镇。',
+  },
+  {
+    id: 'liudai',
+    name: '刘岱',
+    bannerChar: '岱',
+    color: '#78856b',
+    borderColor: '#464f3d',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 192],
+    rulers: [{ from: 189, to: 192, ruler: '刘岱', title: '兖州刺史' }],
+    capitals: [{ from: 189, to: 192, locationId: 'changyi' }],
+    coreFigures: ['刘岱', '鲍信', '万潜', '王肱'],
+    summary:
+      '刘繇长兄刘公山，汉室宗亲，董卓之乱时牧守兖州昌邑，参盟讨董，后在与青州黄巾决战中阵亡。',
+    riseAndFall:
+      '190年与关东诸侯会盟酸枣，后杀东郡太守桥瑁；192年青州黄巾百万入兖州，刘岱不听济北相鲍信固守待弊之策，贸然出战阵亡，鲍信陈宫遂迎曹操继领兖州。',
+  },
+  {
+    id: 'kongzhou',
+    name: '孔伷',
+    bannerChar: '伷',
+    color: '#7d7087',
+    borderColor: '#4a4152',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 190],
+    rulers: [{ from: 189, to: 190, ruler: '孔伷', title: '豫州刺史' }],
+    capitals: [{ from: 189, to: 190, locationId: 'xuchang' }],
+    coreFigures: ['孔伷', '许靖'],
+    summary:
+      '陈留名士孔公绪，精清谈名理，董卓初政时擢任豫州刺史，旋即起兵颍川响应关东讨董盟军。',
+    riseAndFall:
+      '190年作为讨董联军诸侯之一屯兵颍川，同年末病卒，豫州诸郡遂成袁术、袁绍与曹操争夺之焦点。',
+  },
+  {
+    id: 'wangkuang',
+    name: '王匡',
+    bannerChar: '匡',
+    color: '#826d5c',
+    borderColor: '#4d3f34',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [189, 190],
+    rulers: [{ from: 189, to: 190, ruler: '王匡', title: '河内太守' }],
+    capitals: [{ from: 189, to: 190, locationId: 'henei' }],
+    coreFigures: ['王匡', '方悦', '韩浩'],
+    summary:
+      '泰山名士王公节，曾任大将军何进府掾，领河内太守扼洛阳北门孟津、怀县，为讨董联军北路先锋。',
+    riseAndFall:
+      '190年屯河阳津欲渡河袭洛阳，遭董卓声东击西自小平津夜渡抄后路大破之，全军覆没逃归泰山，后为胡母班亲属联曹操杀之，河内由张杨接据。',
+  },
+  {
+    id: 'gaogan',
+    name: '高干',
+    bannerChar: '干',
+    color: '#9c7e44',
+    borderColor: '#5e4a24',
+    textColor: '#fff8eb',
+    category: 'warlord',
+    activeRange: [202, 206],
+    rulers: [{ from: 202, to: 206, ruler: '高干', title: '并州刺史' }],
+    capitals: [{ from: 202, to: 206, locationId: 'jinyang' }],
+    coreFigures: ['高干', '郭援', '张晟', '夏昭', '邓升'],
+    summary:
+      '陈留圉县人、袁绍外甥高元才，才志弘邈，长期替袁氏经略并州太原、上党诸郡。',
+    riseAndFall:
+      '袁绍死后据并州自立，202年遣郭援南联匈奴攻河东败于钟繇马超；204年曹破邺城时一度请降，205年趁曹操北讨乌桓据壶关复叛，206年曹操亲征三月破壶关，高干南奔荆州途中被上洛都尉王琰捕斩。',
+  },
+
+  // =========================================================================
+  // 塞外民族与边疆政权
+  // =========================================================================
+  {
+    id: 'xiongnu',
+    name: '南匈奴',
+    bannerChar: '匈',
+    color: '#7d5a3c',
+    borderColor: '#4a331f',
+    textColor: '#fff8eb',
+    category: 'tribal',
+    activeRange: [180, 280],
+    rulers: [
+      { from: 180, to: 187, ruler: '羌渠单于', title: '南单于' },
+      { from: 188, to: 195, ruler: '持至尸逐侯单于 於夫罗', title: '南单于' },
+      { from: 195, to: 216, ruler: '呼厨泉单于', title: '南单于' },
+      { from: 216, to: 280, ruler: '刘豹 / 左贤王五部帅', title: '匈奴五部帅' },
+    ],
+    capitals: [{ from: 180, to: 280, locationId: 'meiji' }],
+    coreFigures: ['羌渠', '於夫罗', '呼厨泉', '去卑', '刘豹', '刘渊'],
+    summary:
+      '东汉初附塞内迁并州美稷、西河、平阳一带之南匈奴诸部，控弦数万骑，与中原群雄深度交织，亦伏西晋末“五胡乱华”之远因。',
+    riseAndFall:
+      '188年休屠各胡杀羌渠单于，子於夫罗率众南下河东平阳；216年曹操留单于呼厨泉于邺城，析并州匈奴为左、右、南、北、中五部，置汉司马监领，左部帅刘豹（刘渊之父）渐成强势。',
+  },
+  {
+    id: 'wuhuan',
+    name: '三郡乌桓',
+    bannerChar: '乌',
+    color: '#6e6349',
+    borderColor: '#403928',
+    textColor: '#fff8eb',
+    category: 'tribal',
+    activeRange: [180, 207],
+    rulers: [
+      { from: 180, to: 193, ruler: '丘力居 / 难楼 / 苏仆延', title: '乌桓大人' },
+      { from: 193, to: 207, ruler: '蹋顿单于', title: '三郡乌桓单于' },
+    ],
+    capitals: [{ from: 180, to: 207, locationId: 'liucheng' }],
+    coreFigures: ['丘力居', '蹋顿', '难楼', '苏仆延', '乌延', '楼班'],
+    summary:
+      '散居辽西、右北平、上谷、辽东塞外之东胡后裔骑射强族，蹋顿统领柳城王庭总摄三郡，骑兵号为天下精骑。',
+    riseAndFall:
+      '187年丘力居曾联张纯扰幽州，后受刘虞怀柔；蹋顿立后助袁绍破灭公孙瓒并受袁氏单于印绶；袁尚袁熙败投柳城后屡犯幽州边塞，207年曹操出卢龙塞奇袭白狼山，张辽阵斩蹋顿，二十万众内迁，曹操遂收“天下名骑”编入虎豹骑。',
+  },
+  {
+    id: 'xianbei',
+    name: '鲜卑诸部',
+    bannerChar: '鲜',
+    color: '#5f6b4e',
+    borderColor: '#363d2b',
+    textColor: '#fff8eb',
+    category: 'tribal',
+    activeRange: [180, 280],
+    rulers: [
+      { from: 180, to: 181, ruler: '檀石槐', title: '鲜卑大大人' },
+      { from: 182, to: 235, ruler: '轲比能 / 步度根', title: '鲜卑大人' },
+      { from: 236, to: 269, ruler: '拓跋力微 / 慕容涉归', title: '塞北大人' },
+      { from: 270, to: 279, ruler: '秃发树机能', title: '河西鲜卑统帅' },
+      { from: 280, to: 280, ruler: '慕容涉归 / 拓跋悉鹿', title: '鲜卑大人' },
+    ],
+    capitals: [{ from: 180, to: 280, locationId: 'tanhanshan' }],
+    coreFigures: ['檀石槐', '轲比能', '步度根', '素利', '拓跋力微', '秃发树机能', '慕容涉归'],
+    summary:
+      '自大漠弹汗山东西绵延万余里之草原霸主，檀石槐之后分为步度根、轲比能、拓跋、慕容、秃发诸部，长期牵制曹魏与西晋北疆。',
+    riseAndFall:
+      '181年檀石槐卒后部落联盟松散；曹魏初轲比能习汉兵器文字复强盛，235年为幽州刺史王雄遣刺客韩龙刺死；270年河西鲜卑秃发树机能大败晋军、攻陷凉州姑臧震动关陇，直至279年冬被晋将马隆以扁箱车与磁石奇谋讨平。',
+  },
+  {
+    id: 'qiangdi',
+    name: '陇右羌氐',
+    bannerChar: '羌',
+    color: '#856b4d',
+    borderColor: '#4f3e2b',
+    textColor: '#fff8eb',
+    category: 'tribal',
+    activeRange: [180, 280],
+    rulers: [
+      { from: 180, to: 214, ruler: '北宫伯玉 / 宋建 / 阿贵·千万', title: '河首平汉王 / 百顷氐王' },
+      { from: 215, to: 280, ruler: '杨驹 / 杨千万 / 迷当大王', title: '仇池氐羌豪帅' },
+    ],
+    capitals: [{ from: 180, to: 280, locationId: 'wudu' }],
+    coreFigures: ['北宫伯玉', '宋建', '阿贵', '千万', '迷当', '烧戈', '俄何'],
+    summary:
+      '世居陇西、金城、武都仇池及河湟谷地之诸羌与百顷氐族武装，习山地劲弩，为魏蜀陇右拉锯战中的关键第三方力量。',
+    riseAndFall:
+      '184年北宫伯玉起兵湟中，枹罕宋建自号“河首平汉王”割据三十年至214年被夏侯渊攻灭；武都兴国氐王阿贵、千万曾响应马超，后曹魏迁氐众于扶风天水，蜀魏北伐及姜维出狄道期间羌氐部落屡次摇摆参战。',
+  },
+  {
+    id: 'goguryeo',
+    name: '高句丽',
+    bannerChar: '高',
+    color: '#6b5369',
+    borderColor: '#3f303e',
+    textColor: '#fff8eb',
+    category: 'tribal',
+    activeRange: [180, 280],
+    rulers: [
+      { from: 180, to: 197, ruler: '故国川王 伊夷模', title: '高句丽王' },
+      { from: 197, to: 227, ruler: '山上王 延优', title: '高句丽王' },
+      { from: 227, to: 248, ruler: '东川王 忧位居', title: '高句丽王' },
+      { from: 248, to: 270, ruler: '中川王 然弗', title: '高句丽王' },
+      { from: 270, to: 280, ruler: '西川王 药卢', title: '高句丽王' },
+    ],
+    capitals: [{ from: 180, to: 280, locationId: 'wandu' }],
+    coreFigures: ['伊夷模', '延优', '忧位居', '得来'],
+    summary:
+      '兴起于鸭绿江中游丸都山城之东北王国，与辽东公孙氏、玄菟乐浪二郡世代攻伐交涉。',
+    riseAndFall:
+      '汉末筑丸都城固守；238年曾发兵助司马懿灭公孙渊，242年东川王袭辽东西安平，招致244至245年曹魏幽州刺史毌丘俭两度东征攻陷并毁丸都山城、刻石纪功而还，后迁平壤/重建国力。',
+  },
+  {
+    id: 'shanyue',
+    name: '山越 / 夷洲',
+    bannerChar: '越',
+    color: '#6e7f62',
+    borderColor: '#3f4a37',
+    textColor: '#fff8eb',
+    category: 'tribal',
+    activeRange: [180, 280],
+    rulers: [{ from: 180, to: 280, ruler: '祖郎 / 费栈 / 潘临 / 夷洲诸部', title: '山越渠帅' }],
+    capitals: [{ from: 180, to: 280, locationId: 'yizhou_island' }],
+    coreFigures: ['祖郎', '费栈', '潘临', '尤突', '黄乱'],
+    summary:
+      '遍布丹阳、新都、会稽、建安深山丛林之百越后裔及海外夷洲（台湾）原住部族，精山地步战与竹木甲楯。',
+    riseAndFall:
+      '孙吴立国江东期间，贺齐、陆逊、诸葛恪等名将历数十年持续讨抚皖南浙闽山越，析置新都、建安、临海诸郡，收编劲卒十余万补充吴军；230年孙权遣将军卫温、诸葛直率甲士万人浮海远达夷洲。',
+  },
+];
+
+export const FACTION_MAP: Record<string, FactionDef> = Object.fromEntries(
+  FACTIONS.map((f) => [f.id, f]),
+);
